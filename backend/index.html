@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Choose Your Package - Starlink Uganda</title>
-    <link rel="icon" type="image/png" href="/static/images/starlink_logo_new.png">
+    <link rel="icon" type="image/png" href="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Starlink_Logo.svg/960px-Starlink_Logo.svg.png">
     <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -18,7 +18,6 @@
             --blue-400: #60a5fa; --blue-500: #3b82f6; --blue-600: #2563eb; --blue-700: #1d4ed8;
             --green-500: #22c55e; --green-600: #16a34a;
             --momo-yellow: #FFCC00; --momo-yellow-dark: #E6B800;
-            --airtel-red: #E40000;
             --radius-sm: 10px; --radius-md: 16px; --radius-lg: 22px; --radius-xl: 26px;
             --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
             --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
@@ -52,7 +51,23 @@
 
         .brand { display: flex; align-items: center; gap: 10px; }
 
-        .brand-logo-img { height: 54px; width: auto; display: block; }
+        /* Logo wrapper: white pill so dark Starlink wordmark stays readable on black header */
+        .brand-logo-wrap {
+            background: var(--white);
+            padding: 5px 12px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 44px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+        }
+        .brand-logo-img {
+            height: 26px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
 
         .brand-divider { width: 1px; height: 26px; background: rgba(255,255,255,0.2); margin: 0 4px; }
         .brand-sub { font-size: 12px; color: var(--gray-400); font-weight: 500; letter-spacing: 0.5px; }
@@ -266,6 +281,8 @@
             .plans-grid { gap: 16px; }
             .plan-card { padding: 22px 20px; }
             .plan-price { font-size: 28px; }
+            .brand-logo-img { height: 30px; }
+            .brand-logo-wrap { height: 48px; }
         }
         @media (min-width: 768px) {
             .plans-grid { grid-template-columns: repeat(2, 1fr); }
@@ -280,7 +297,15 @@
     <header class="header">
         <div class="header-inner">
             <a href="/" class="brand">
-                <img src="/static/images/starlink_logo_new.png" alt="STARLINK" class="brand-logo-img">
+                <div class="brand-logo-wrap">
+                    <img
+                        src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Starlink_Logo.svg/960px-Starlink_Logo.svg.png"
+                        alt="STARLINK"
+                        class="brand-logo-img"
+                        referrerpolicy="no-referrer"
+                        crossorigin="anonymous"
+                    >
+                </div>
                 <div class="brand-divider"></div>
                 <span class="brand-sub">Uganda Reseller</span>
             </a>
@@ -305,58 +330,92 @@
 
             <div class="plans-grid" id="plans-grid">
 
-                <div class="plan-card" data-plan="Elite Bundle" data-price="45" data-data="400GB" data-period="2 Months" onclick="selectPlan(this)">
+                <!-- 50GB -->
+                <div class="plan-card" data-plan="Starter Bundle" data-price="1750" data-data="50GB" data-period="1 Month" onclick="selectPlan(this)">
                     <div class="plan-top">
-                        <h3 class="plan-name">Elite Bundle</h3>
-                        <span class="plan-data">400 GB</span>
+                        <h3 class="plan-name">Starter Bundle</h3>
+                        <span class="plan-data">50 GB</span>
                     </div>
-                    <p class="plan-tagline">Great for streaming, browsing and everyday use.</p>
+                    <p class="plan-tagline">Perfect for light browsing and social media. Up to 12 devices.</p>
                     <div class="plan-price-row">
                         <span class="plan-currency">UGX</span>
-                        <span class="plan-price">45.00</span>
-                        <span class="plan-period">/ 2 Months</span>
+                        <span class="plan-price">1,750</span>
+                        <span class="plan-period">/ Month</span>
                     </div>
                     <div class="plan-arrow"><i class="uil uil-arrow-right"></i></div>
                 </div>
 
-                <div class="plan-card" data-plan="Pro Bundle" data-price="60" data-data="600GB" data-period="3 Months" onclick="selectPlan(this)">
+                <!-- 100GB -->
+                <div class="plan-card" data-plan="Standard Bundle" data-price="3500" data-data="100GB" data-period="1 Month" onclick="selectPlan(this)">
+                    <div class="plan-top">
+                        <h3 class="plan-name">Standard Bundle</h3>
+                        <span class="plan-data">100 GB</span>
+                    </div>
+                    <p class="plan-tagline">Great for streaming and everyday use. Up to 25 devices.</p>
+                    <div class="plan-price-row">
+                        <span class="plan-currency">UGX</span>
+                        <span class="plan-price">3,500</span>
+                        <span class="plan-period">/ Month</span>
+                    </div>
+                    <div class="plan-arrow"><i class="uil uil-arrow-right"></i></div>
+                </div>
+
+                <!-- 250GB -->
+                <div class="plan-card" data-plan="Family Bundle" data-price="6000" data-data="250GB" data-period="1 Month" onclick="selectPlan(this)">
+                    <div class="plan-top">
+                        <h3 class="plan-name">Family Bundle</h3>
+                        <span class="plan-data">250 GB</span>
+                    </div>
+                    <p class="plan-tagline">Ideal for families and HD streaming. Up to 50 devices.</p>
+                    <div class="plan-price-row">
+                        <span class="plan-currency">UGX</span>
+                        <span class="plan-price">6,000</span>
+                        <span class="plan-period">/ Month</span>
+                    </div>
+                    <div class="plan-arrow"><i class="uil uil-arrow-right"></i></div>
+                </div>
+
+                <!-- 350GB -->
+                <div class="plan-card" data-plan="Pro Bundle" data-price="10000" data-data="350GB" data-period="1 Month" onclick="selectPlan(this)">
                     <div class="plan-top">
                         <h3 class="plan-name">Pro Bundle</h3>
-                        <span class="plan-data">600 GB</span>
+                        <span class="plan-data">350 GB</span>
                     </div>
-                    <p class="plan-tagline">Perfect for families and heavier usage.</p>
+                    <p class="plan-tagline">Reliable connectivity for heavy users and small offices.</p>
                     <div class="plan-price-row">
                         <span class="plan-currency">UGX</span>
-                        <span class="plan-price">60.00</span>
-                        <span class="plan-period">/ 3 Months</span>
+                        <span class="plan-price">10,000</span>
+                        <span class="plan-period">/ Month</span>
                     </div>
                     <div class="plan-arrow"><i class="uil uil-arrow-right"></i></div>
                 </div>
 
-                <div class="plan-card" data-plan="Business Bundle" data-price="90" data-data="1TB" data-period="3 Months" onclick="selectPlan(this)">
+                <!-- 500GB -->
+                <div class="plan-card" data-plan="Elite Bundle" data-price="18000" data-data="500GB" data-period="1 Month" onclick="selectPlan(this)">
                     <div class="plan-top">
-                        <h3 class="plan-name">Business Bundle</h3>
-                        <span class="plan-data">1 TB</span>
+                        <h3 class="plan-name">Elite Bundle</h3>
+                        <span class="plan-data">500 GB</span>
                     </div>
-                    <p class="plan-tagline">Reliable connectivity for businesses and power users.</p>
+                    <p class="plan-tagline">High-volume data for power users and businesses.</p>
                     <div class="plan-price-row">
                         <span class="plan-currency">UGX</span>
-                        <span class="plan-price">90.00</span>
-                        <span class="plan-period">/ 3 Months</span>
+                        <span class="plan-price">18,000</span>
+                        <span class="plan-period">/ Month</span>
                     </div>
                     <div class="plan-arrow"><i class="uil uil-arrow-right"></i></div>
                 </div>
 
-                <div class="plan-card featured" data-plan="Unlimited Bundle" data-price="150" data-data="Unlimited" data-period="3 Months" onclick="selectPlan(this)">
+                <!-- Unlimited -->
+                <div class="plan-card featured" data-plan="Unlimited Bundle" data-price="30000" data-data="Unlimited" data-period="1 Month" onclick="selectPlan(this)">
                     <div class="plan-top">
                         <h3 class="plan-name">Unlimited Bundle</h3>
                         <span class="plan-data">Unlimited</span>
                     </div>
-                    <p class="plan-tagline">Unlimited high-speed satellite internet. Best value!</p>
+                    <p class="plan-tagline">Unlimited high-speed satellite internet. Unlimited devices. Best value!</p>
                     <div class="plan-price-row">
                         <span class="plan-currency">UGX</span>
-                        <span class="plan-price">150.00</span>
-                        <span class="plan-period">/ 3 Months</span>
+                        <span class="plan-price">30,000</span>
+                        <span class="plan-period">/ Month</span>
                     </div>
                     <div class="plan-arrow"><i class="uil uil-arrow-right"></i></div>
                 </div>
